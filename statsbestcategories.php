@@ -254,7 +254,7 @@ class statsbestcategories extends ModuleGrid
 
         if (Validate::IsName($this->_sort)) {
             $this->query .= ' ORDER BY `' . bqSQL($this->_sort) . '`';
-            if (isset($this->_direction) && Validate::isSortDirection($this->_direction)) {
+            if (!empty($this->_direction) && Validate::isSortDirection($this->_direction)) {
                 $this->query .= ' ' . $this->_direction;
             }
         }
@@ -267,13 +267,13 @@ class statsbestcategories extends ModuleGrid
         foreach ($values as &$value) {
             if ((int) Tools::getIsset('export') == false) {
                 $parts = explode('>', $value['name']);
-                $value['name'] = '<i class="icon-folder-open"></i> ' . trim($parts[0]) . ' > ';
+                $name = '<i class="icon-folder-open"></i> ' . trim($parts[0]) . ' > ';
                 if ((int) $value['hasChildren'] == 0) {
-                    $value['name'] .= '&bull; ';
+                    $name .= '&bull; ';
                 } else {
-                    $value['name'] .= '<i class="icon-folder-open"></i> ';
+                    $name .= '<i class="icon-folder-open"></i> ';
                 }
-                $value['name'] .= trim($parts[1]);
+                $value['name'] = $name . trim($parts[1]);
             }
 
             if (isset($value['totalWholeSalePriceSold'])) {
