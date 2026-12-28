@@ -226,7 +226,7 @@ class statsbestcategories extends ModuleGrid
             LEFT JOIN (
                 SELECT pr.`id_product`, pa.`wholesale_price`,
                     IFNULL(SUM(cp.`product_quantity`), 0) AS totalQuantitySold,
-                    IFNULL(SUM(cp.`unit_price_tax_excl` * cp.`product_quantity`), 0) / o.conversion_rate AS totalPriceSold,
+                    IFNULL(SUM(cp.`unit_price_tax_excl` * cp.`product_quantity` / o.conversion_rate), 0) AS totalPriceSold,
                     IFNULL(SUM(
                         CASE
                             WHEN cp.`original_wholesale_price` <> "0.000000"
@@ -236,7 +236,7 @@ class statsbestcategories extends ModuleGrid
                             WHEN pr.`wholesale_price` <> "0.000000"
                             THEN pr.`wholesale_price` * cp.`product_quantity`
                         END
-                    ), 0) / o.conversion_rate AS totalWholeSalePriceSold
+                    ), 0) AS totalWholeSalePriceSold
                 FROM `' . _DB_PREFIX_ . 'product` pr
                 LEFT OUTER JOIN `' . _DB_PREFIX_ . 'order_detail` cp ON pr.`id_product` = cp.`product_id`
                 LEFT JOIN `' . _DB_PREFIX_ . 'orders` o ON o.`id_order` = cp.`id_order`
